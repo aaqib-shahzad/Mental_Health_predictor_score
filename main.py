@@ -1,4 +1,4 @@
-
+import os
 import joblib
 import pandas as pd
 
@@ -9,8 +9,13 @@ from typing import Literal
 from fastapi.middleware.cors import CORSMiddleware
 
 
-# Load trained model
-model = joblib.load('Mental_Health_Model.pkl')
+# Get the directory where main.py is located
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Load trained model using absolute path
+MODEL_PATH = os.path.join(BASE_DIR, 'Mental_Health_Model.pkl')
+model = joblib.load(MODEL_PATH)
+
 
 top_countries = [
     'Other', 'India', 'USA', 'Canada', 'Australia',
@@ -109,8 +114,10 @@ def predict(data: StudentData):
 
 
 # Serve frontend files
+PUBLIC_DIR = os.path.join(BASE_DIR, "public")
+
 app.mount(
     "/",
-    StaticFiles(directory="public", html=True),
+    StaticFiles(directory=PUBLIC_DIR, html=True),
     name="public"
 )
